@@ -163,13 +163,13 @@ public class App {
     }
     
     static void fazerBuscaSequencial() {
-        IBuscador<Produto> BuscaSequencial = new BuscaSequencial<>();
-        buscar(BuscaSequencial);
+        IBuscador<Produto> buscaSequencial = new BuscaSequencial<>(produtosCadastrados);
+        buscar(buscaSequencial);
     }
 
     static void fazerBuscaBinaria() {
-        IBuscador<Produto> BuscaBinaria = new BuscaBinaria<>();
-        buscar(BuscaBinaria);
+        IBuscador<Produto> buscaBinaria = new BuscaBinaria<>(produtosCadastrados);
+        buscar(buscaBinaria);
     }
 
     public static void main(String[] args) {

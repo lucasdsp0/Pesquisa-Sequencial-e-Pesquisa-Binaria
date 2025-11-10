@@ -9,7 +9,20 @@ public class BuscaBinaria<T extends Comparable<T>> implements IBuscador<T> {
     private LocalDateTime inicio, termino;
     private Comparator<T> comparador;
 
-	@Override
+	private void init(T[] dados, Comparator<T> comparador) {
+        this.comparador = comparador;
+        this.dados = dados;
+    }
+
+    public BuscaBinaria(T[] dados) {
+        init(dados, T::compareTo);
+    }
+
+    public BuscaBinaria(T[] dados, Comparator<T> comparador) {
+        init(dados, comparador);
+    }
+
+    @Override
     public long getComparacoes() {
         return comparacoes;
     }
@@ -18,7 +31,6 @@ public class BuscaBinaria<T extends Comparable<T>> implements IBuscador<T> {
     public double getTempo() {
         return Duration.between(inicio, termino).toNanos();
     }
-
     @Override
     public T buscar(T dado) {
 
@@ -26,37 +38,37 @@ public class BuscaBinaria<T extends Comparable<T>> implements IBuscador<T> {
 
         comparacoes = 0;
         inicio = LocalDateTime.now();
-
-        encontrado = buscar(dados, 0, dados.length -1);
-
+    
+        encontrado = buscar(dado, 0, dados.length - 1);
+        
         termino = LocalDateTime.now();
         
-        if (encontrado == null){
-            throw new NoSuchElementException("O elemento não foi encontrado");
+        if(encontrado == null){
+            throw new NoSuchElementException("O elemeto não existe");
         }
-
         return encontrado;
-
     }
-    private T buscar(T dado, int posInicio, int posFim){
+
+    private T buscar(T dado, int posIni, int posFim){
 
         int meio;
         int comparacao;
 
-        if (posFim < posInicio){
+        if (posFim < posIni){
             return null;
         }
 
-        meio = (posInicio + posFim)/2;
+        meio = (posIni + posFim ) / 2;
         comparacoes++;
-        comparacao = comparador.compare(dados[meio], dado);
-        
-        if(comparacao == 0){
+        comparacao = comparador.compare(dados[meio],dado);
+
+        if (comparador.compare(dados[meio], dado) == 0) {
             return dados[meio];
-        }else if (comparacao < 0){
+        }else if (comparacao < 0) {
             return buscar(dado, meio + 1, posFim);
-        }else{
-            return buscar(dado, posInicio, meio -1);
+        }else {
+            return buscar(dado, meio -1, posFim);
         }
+
     }
 }
